@@ -84,3 +84,18 @@ HETestRingAgainstHermesModel >> setUp [
 	ringPackage := rgEnvironment ask packageNamed: #'Hermes-Tests-Classes'.
 	hermesPackage := HERing2ToHermesBuilder new visitPackage: ringPackage
 ]
+
+{ #category : 'tests' }
+HETestRingAgainstHermesModel >> testExportBlockWhenTheRingEnvironmentDefinesCompiledBlock [
+	"The bootstrap exports the kernel from a Ring environment that defines CompiledBlock. Since Pharo 13, the compiler looks up the class of the compiled blocks in its environment, so the builder must give it the real one.
+	We load the classes in a new Ring environment, since the one of the setUp already compiled the methods and remembers the globals it did not find."
+
+	| ringMethod method |
+	self loadPackages: #( 'Hermes-Tests-Classes' ).
+	rgEnvironment ensureClassNamed: #CompiledBlock.
+	ringMethod := (rgEnvironment ask behaviorNamed: #HETeSimpleClassWithBlocks) localMethods detect: [ :each | each selector = #aMethodWithABlock ].
+
+	method := HERing2ToHermesBuilder new visitMethod: ringMethod.
+
+	self assert: (method literals anySatisfy: [ :literal | literal isKindOf: HECompiledBlock ])
+]
