@@ -8,17 +8,16 @@ Class {
 
 { #category : 'compiling' }
 HERing2ToHermesBuilder >> compileMethod: aRGMethod [
+	"The classes of the compiled code are given because the compiler would otherwise look them up in the Ring environment and find Ring behaviors."
 
-	| compiler |
-	compiler := self class compiler
-		            class: aRGMethod parent;
-		            source: aRGMethod sourceCode;
-		            compiledMethodClass: CompiledMethod;
-		            environment: aRGMethod environment;
-		            permitUndeclared: true;
-		            yourself.
-
-	^ compiler compile
+	^ self class compiler
+		  class: aRGMethod parent;
+		  source: aRGMethod sourceCode;
+		  compiledMethodClass: CompiledMethod;
+		  compiledBlockClass: CompiledBlock;
+		  environment: aRGMethod environment;
+		  permitUndeclared: true;
+		  compile
 ]
 
 { #category : 'visiting' }
