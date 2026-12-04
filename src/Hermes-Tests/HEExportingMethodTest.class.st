@@ -36,3 +36,18 @@ HEExportingMethodTest >> testSingleMethod [
 	self assert: old literals last species equals: HEUndefinedObject.
 	self assert: ((old literals at: old literals size - 1) value value detect: [ :element | element species = HEPragma ]) keyword value equals: #primitive:error:
 ]
+
+{ #category : 'tests' }
+HEExportingMethodTest >> testSourceIsNotExported [
+
+	| method state |
+	method := Object compiler
+		          source: 'methodWithSource ^ 1';
+		          compile.
+	method propertyAt: #source put: 'methodWithSource ^ 1'.
+	method propertyAt: #other put: 3.
+
+	state := HEAdditionalMethodState for: method penultimateLiteral.
+
+	self assert: state value value size equals: 1
+]
