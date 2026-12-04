@@ -48,12 +48,13 @@ HEAdditionalMethodState >> doReadFrom: aReader [
 { #category : 'accessing' }
 HEAdditionalMethodState >> value: anAdditionalMethodState [
 	"I extract the information from the additional method state and convert it to exported literals.
-	The properties to persist (such as #extensionPackage since Pharo 12) are set by the image when a method is installed, and their values can be objects of the image that cannot be exported. So they are not exported."
+	The properties to persist (such as #extensionPackage since Pharo 12) are set by the image when a method is installed, and their values can be objects of the image that cannot be exported. So they are not exported.
+	The source, which the compiler stores as a property since Pharo 14, is not exported either: with it, Monticello sees no change when it loads the package and does not compile the methods again."
 
 	method := anAdditionalMethodState method asExportedLiteral.
 	selector := anAdditionalMethodState selector asExportedLiteral.
 
 	value := (1 to: anAdditionalMethodState basicSize) collect: [ :index | anAdditionalMethodState basicAt: index ].
-	value := value reject: [ :element | element isAssociation and: [ AdditionalMethodState propertiesToPersist includes: element key ] ].
+	value := value reject: [ :element | element isAssociation and: [ element key = #source or: [ AdditionalMethodState propertiesToPersist includes: element key ] ] ].
 	value := value asExportedLiteral
 ]
