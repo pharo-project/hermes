@@ -48,7 +48,7 @@ BaselineOfHermes >> baseline: spec [
 { #category : 'dependencies' }
 BaselineOfHermes >> pharoBackwardCompatibility: spec [
 
-	spec baseline: 'PharoBackwardCompatibility' with: [ spec repository: 'github://jecisc/PharoBackwardCompatibility:v1.x.x/src' ]
+	spec baseline: 'PharoBackwardCompatibility' with: [ spec repository: 'github://jecisc/PharoBackwardCompatibility:v1.21.0/src' ]
 ]
 
 { #category : 'baselines' }
